@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Sprint3.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace Sprint3.DTOs;
 
@@ -12,5 +13,5 @@ public class ProfessorDto
 
     //chave estrangeira de pessoa
 
-    //public virtual Cpf cpf { get; set; }
+    public Pessoa CPF { get; set; }
 }

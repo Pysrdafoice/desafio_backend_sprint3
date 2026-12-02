@@ -11,4 +11,7 @@ public class NotaDto
 
     [Range(0, 10)]
     public double Valor_Nota { get; set; }
+
+    //chave estrangeira de aluno
+    public AlunoDto MatricularAluno { get; set; }
 }

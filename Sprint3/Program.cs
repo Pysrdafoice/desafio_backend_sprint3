@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Sprint3.Data;
+using Sprint3.Repositories;
+using Sprint3.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +16,12 @@ builder.Services.AddSwaggerGen();
 var ConnectionStrings = builder.Configuration.GetConnectionString("ConexaoPadrao");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(ConnectionStrings, ServerVersion.AutoDetect(ConnectionStrings)));
+
+// Adicionando a injeção de dependência para o repositório e serviço
+builder.Services.AddScoped<IAlunoRepository, AlunoRepository>();
+builder.Services.AddScoped<IAlunoService, AlunoService>();
+
+
 
 var app = builder.Build();
 

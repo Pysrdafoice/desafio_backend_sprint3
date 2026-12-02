@@ -11,7 +11,6 @@ public class Professor
     public decimal Salario { get; set; }
 
     //chave estrangeira de pessoa
-    //public int Cpf { get; set; }
-    //public virtual Pessoa cpf { get; set; }
+    public virtual Pessoa CPF { get; set; }
 
 }

@@ -9,5 +9,7 @@ public class Sala
     [Required]
     public string NomeSala { get; set; } = string.Empty;
     [Required]
-    public string Turno { get; set; } = string.Empty;
+    public Turnos Turno { get; set; }
+    public Aluno MatriculaAluno { get; set; }
+
 }

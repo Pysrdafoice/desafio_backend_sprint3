@@ -9,8 +9,6 @@ public class Aluno
     public int MatriculaAluno { get; set; }
 
     //chave estrangeira de pessoa
-
-    //public int Cpf { get; set; }
-    //public virtual Pessoa cpf { get; set; }
+    public Pessoa CPF { get; set; }
 
 }

@@ -4,7 +4,6 @@ namespace Sprint3.DTOs;
 
 public class SalaDto
 {
-    [Required]
     public int Id{ get; set; }
     [Required]
     public string NomeSala { get; set; } = string.Empty;

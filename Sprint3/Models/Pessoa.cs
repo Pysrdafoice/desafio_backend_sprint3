@@ -6,8 +6,10 @@ public class Pessoa
 {
     [Key]
     [Required]
-    public int CPf { get; set; }
+    public int CPF { get; set; }
     [Required]
     public string Nome { get; set; } = string.Empty;
-
+   
+    [Required]
+    public DateOnly DatadeNascimento { get; set; }
 }
