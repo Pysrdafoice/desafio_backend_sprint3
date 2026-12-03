@@ -40,6 +40,29 @@ namespace Sprint3.Migrations
                     b.ToTable("Alunos");
                 });
 
+            modelBuilder.Entity("Sprint3.Models.Diciplina", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("MateriaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MatriculaProfessor1")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MateriaId");
+
+                    b.HasIndex("MatriculaProfessor1");
+
+                    b.ToTable("Diciplinas");
+                });
+
             modelBuilder.Entity("Sprint3.Models.Nota", b =>
                 {
                     b.Property<int>("Id")
@@ -142,6 +165,25 @@ namespace Sprint3.Migrations
                         .IsRequired();
 
                     b.Navigation("CPF");
+                });
+
+            modelBuilder.Entity("Sprint3.Models.Diciplina", b =>
+                {
+                    b.HasOne("Sprint3.Models.Nota", "Materia")
+                        .WithMany()
+                        .HasForeignKey("MateriaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Sprint3.Models.Professor", "MatriculaProfessor")
+                        .WithMany()
+                        .HasForeignKey("MatriculaProfessor1")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Materia");
+
+                    b.Navigation("MatriculaProfessor");
                 });
 
             modelBuilder.Entity("Sprint3.Models.Nota", b =>

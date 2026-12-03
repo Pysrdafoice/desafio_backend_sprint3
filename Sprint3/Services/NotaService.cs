@@ -1,6 +1,6 @@
 ﻿using Sprint3.DTOs;
 using Sprint3.Models;
-using Sprint3.Repositories;
+using Sprint3.Repositories.Interface;
 
 namespace Sprint3.Services;
 

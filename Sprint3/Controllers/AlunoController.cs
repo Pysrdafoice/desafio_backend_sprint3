@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Sprint3.DTOs;
 using Sprint3.Services;
 
@@ -12,15 +13,25 @@ public class AlunoController : ControllerBase
     {
         _alunoService = alunoService;
     }
-
+    [Authorize]
     [HttpGet("BuscarAlunos")]
 
     public async Task<IActionResult> BuscarAlunos()
     {
         return Ok(await _alunoService.BuscarAlunos());
     }
-
-
+    [Authorize]
+    [HttpGet("BuscarAlunoPorMatricula/{matriculaAlunodto}")]
+    public async Task<IActionResult> BuscarAlunoPorMatricula(int matriculaAlunodto)
+    {
+        var aluno = await _alunoService.BuscarAlunoPorMatricula(matriculaAlunodto);
+        if (aluno == null)
+        {
+            return NotFound("Aluno não encontrado.");
+        }
+        return Ok(aluno);
+    }
+    [Authorize]
     [HttpPost("AdicionarAluno")]
 
     public async Task<IActionResult> Adicionar(AlunoDto alunodto)
@@ -37,6 +48,7 @@ public class AlunoController : ControllerBase
 
     }
 
+    [Authorize]
     [HttpDelete("ExcluirAluno/{matriculaAlunodto}")]
 
 

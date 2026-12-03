@@ -1,6 +1,6 @@
 ﻿using Sprint3.Models;
 
-namespace Sprint3.Repositories;
+namespace Sprint3.Repositories.Interface;
 
 public interface INotaRepository
 {

@@ -11,5 +11,8 @@ public class AppDbContext: DbContext
     public DbSet<Professor> Professores { get; set; }
     public DbSet<Sala> Salas { get; set; }
     public DbSet<Nota> Notas { get; set; }
-  
+    public DbSet<Diciplina> Diciplinas { get; set; }
+    public DbSet <Usuario> Usuarios { get; set; }
+
+
 }
