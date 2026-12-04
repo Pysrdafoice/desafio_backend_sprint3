@@ -156,6 +156,27 @@ namespace Sprint3.Migrations
                     b.ToTable("Salas");
                 });
 
+            modelBuilder.Entity("Sprint3.Models.Usuario", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("NomeUsuario")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Senha")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Usuarios");
+                });
+
             modelBuilder.Entity("Sprint3.Models.Aluno", b =>
                 {
                     b.HasOne("Sprint3.Models.Pessoa", "CPF")

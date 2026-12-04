@@ -34,33 +34,30 @@ builder.Services.AddScoped<IProfessorService, ProfessorService>();
 builder.Services.AddScoped<ISalaRepository, SalaRepository>();
 builder.Services.AddScoped<ISalaService, SalaService>();
 
-var jwtKey = builder.Configuration["Jwt:Key"]
-    ?? throw new InvalidOperationException("Jwt:Key não foi configurada.");
-var key = Encoding.UTF8.GetBytes(jwtKey);
-if (key.Length < 32)
-    throw new InvalidOperationException("Jwt:Key deve possuir pelo menos 32 bytes para HS256.");
-
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuerSigningKey = true,//verifica se o token foi assinado corretamente
-            IssuerSigningKey = new SymmetricSecurityKey(key),//usa a chave de assinatura do token para validação
-            ValidateIssuer = true,//não valida o emissor do token
-            ValidIssuer = builder.Configuration["Jwt:Issuer"], // define 
-            ValidateAudience = true,
-            ValidAudience = builder.Configuration["Jwt:Audience"],
-            ValidateLifetime = true,
-            ClockSkew = TimeSpan.FromSeconds(30)
-        };
-    });
-
 //Configuração do botão no swagger
 
 //config do botao swagger para aceitar o token JWT
+// CONFIGURAÇÃO DO JWT
+var key = Encoding.ASCII.GetBytes(builder.Configuration["Jwt:Key"]);
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(opts =>
+    {
+        opts.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true, // Verifica se o token foi de fato assinado corretamente
+            IssuerSigningKey = new SymmetricSecurityKey(key), // Usa a chave secreta para validar o token
+            ValidateIssuer = true, // Valida quem criou o token
+            ValidIssuer = builder.Configuration["Jwt:Issuer"], // Define o issuer válido para criar o token 
+            ValidateAudience = true, // Define o audience válido para criar o token
+            ValidAudience = builder.Configuration["Jwt:Audience"]
+        };
+    });
+
+// CONFIGURAÇÃO DO BOTÃO NO SWAGGER
 builder.Services.AddSwaggerGen(c =>
 {
+    // Criar o botão autorizar no swagger
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -68,28 +65,24 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Insira o token JWT desta forma: Bearer {seu token}"
-
+        Description = "Bearer {meu token}"
     });
-
 
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
-    });
-
+               {
+                   {
+                       new OpenApiSecurityScheme
+                       {
+                           Reference = new OpenApiReference
+                           {
+                               Type = ReferenceType.SecurityScheme,
+                               Id = "Bearer"
+                           }
+                       },
+                       new string[] {}
+                   }
+               });
 });
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

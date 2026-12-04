@@ -20,17 +20,12 @@ public class AuthController : ControllerBase
     {
         try
         {
-            var usuario = await _authService.CadastrarAsync(dto.NomeUsuario, dto.Senha);
-            return CreatedAtAction(nameof(Cadastrar), new { id = usuario.Id },
-                new { mensagem = "Usuário cadastrado com sucesso.", usuario = usuario.NomeUsuario });
+            await _authService.CadastrarAsync(dto);
+            return Ok(new { mensagem = "Usauario cadastrado com sucesso" });
         }
-        catch (ArgumentException ex)
+        catch (Exception ex)
         {
             return BadRequest(new { erro = ex.Message });
-        }
-        catch (InvalidOperationException ex)
-        {
-            return Conflict(new { erro = ex.Message });
         }
     }
 
@@ -39,8 +34,8 @@ public class AuthController : ControllerBase
     {
         try
         {
-            var token = await _authService.LoginAsync(dto.NomeUsuario, dto.Senha);
-            return Ok(new { token, tipo = "Bearer", usuario = dto.NomeUsuario });
+            var token = await _authService.LoginAsync(dto);
+            return Ok(new { token, usuario = dto.NomeUsuario });
         }
         catch (UnauthorizedAccessException ex)
         {
