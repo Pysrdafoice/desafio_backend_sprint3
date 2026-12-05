@@ -5,6 +5,10 @@ using Sprint3.Services;
 
 namespace Sprint3.Controllers;
 
+[Route("api/[controller]")]
+[ApiController]
+[Authorize]
+
 public class AlunoController : ControllerBase
 {
     private readonly IAlunoService _alunoService;

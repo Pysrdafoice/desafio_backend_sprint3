@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
+using Sprint3.DTOs;
 using Sprint3.Models;
 using Sprint3.Repositories.Interface;
 using System.IdentityModel.Tokens.Jwt;
@@ -20,9 +21,11 @@ public class AuthService : IAuthService
         _configuration = configuration;
     }
 
-    public async Task<Usuario> CadastrarAsync(string nomeUsuario, string senha)
+    public async Task<Usuario> CadastrarAsync(UsuarioDto dto)
     {
-        nomeUsuario = nomeUsuario.Trim();
+        var nomeUsuario = dto.NomeUsuario.Trim();
+        var senha = dto.Senha;
+
         if (string.IsNullOrWhiteSpace(nomeUsuario) || string.IsNullOrWhiteSpace(senha))
             throw new ArgumentException("Informe o nome de usuário e a senha.");
 
@@ -38,40 +41,41 @@ public class AuthService : IAuthService
         return usuario;
     }
 
-    public async Task<string> LoginAsync(string nomeUsuario, string senha)
+    public async Task<string> LoginAsync(UsuarioDto dto)
     {
-        var usuario = await _usuarioRepository.BuscarPorNomeAsync(nomeUsuario.Trim());
+        var usuario = await _usuarioRepository.BuscarPorNomeAsync(dto.NomeUsuario.Trim());
         if (usuario is null)
             throw new UnauthorizedAccessException("Usuário ou senha inválidos.");
 
-        var resultado = _passwordHasher.VerifyHashedPassword(usuario, usuario.Senha, senha);
+        var resultado = _passwordHasher.VerifyHashedPassword(usuario, usuario.Senha, dto.Senha);
         if (resultado == PasswordVerificationResult.Failed)
             throw new UnauthorizedAccessException("Usuário ou senha inválidos.");
 
-        var jwtKey = _configuration["Jwt:Key"];
-        if (string.IsNullOrWhiteSpace(jwtKey))
-            throw new InvalidOperationException("A chave Jwt:Key não foi configurada.");
-
-        var keyBytes = Encoding.UTF8.GetBytes(jwtKey);
-        if (keyBytes.Length < 32)
-            throw new InvalidOperationException("Jwt:Key deve possuir pelo menos 32 bytes para HS256.");
-
-        var claims = new List<Claim>
+        var key = Encoding.ASCII.GetBytes(_configuration["Jwt:Key"]);
+        var tokenDescriptor = new SecurityTokenDescriptor
         {
-            new(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
-            new(ClaimTypes.Name, usuario.NomeUsuario)
+            Subject = new ClaimsIdentity(new[]
+            {
+                new Claim(ClaimTypes.NameIdentifier, usuario.Id.ToString()),
+                new Claim(ClaimTypes.Name, usuario.NomeUsuario),
+            }),
+
+            Expires = DateTime.UtcNow.AddHours(2),
+            SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key)
+            , SecurityAlgorithms.HmacSha256Signature),
+            Issuer = _configuration["Jwt:Issuer"],
+            Audience = _configuration["Jwt:Audience"]
         };
 
         var credentials = new SigningCredentials(
-            new SymmetricSecurityKey(keyBytes), SecurityAlgorithms.HmacSha256);
+            new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],
-            claims: claims,
-            expires: DateTime.UtcNow.AddHours(1),
+            claims: tokenDescriptor.Subject.Claims,
+            expires: tokenDescriptor.Expires,
             signingCredentials: credentials);
-
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }
