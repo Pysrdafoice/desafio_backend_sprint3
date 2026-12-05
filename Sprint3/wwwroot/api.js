@@ -86,6 +86,9 @@ export async function apiRequest(path, options = {}) {
         throw new ApiError(detail, response.status, payload);
     }
 
+    return payload;
+}
+
 export function asArray(payload) {
     if (Array.isArray(payload)) return payload;
     if (Array.isArray(payload?.$values)) return payload.$values;
