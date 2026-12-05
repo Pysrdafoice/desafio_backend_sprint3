@@ -37,7 +37,7 @@ namespace Sprint3.Migrations
 
                     b.HasIndex("CPF1");
 
-                    b.ToTable("Alunos");
+                    b.ToTable("Alunos", (string)null);
                 });
 
             modelBuilder.Entity("Sprint3.Models.Diciplina", b =>
@@ -60,7 +60,7 @@ namespace Sprint3.Migrations
 
                     b.HasIndex("MatriculaProfessor1");
 
-                    b.ToTable("Diciplinas");
+                    b.ToTable("Diciplinas", (string)null);
                 });
 
             modelBuilder.Entity("Sprint3.Models.Nota", b =>
@@ -87,7 +87,7 @@ namespace Sprint3.Migrations
 
                     b.HasIndex("MatriculaAluno1");
 
-                    b.ToTable("Notas");
+                    b.ToTable("Notas", (string)null);
                 });
 
             modelBuilder.Entity("Sprint3.Models.Pessoa", b =>
@@ -107,7 +107,7 @@ namespace Sprint3.Migrations
 
                     b.HasKey("CPF");
 
-                    b.ToTable("Pessoas");
+                    b.ToTable("Pessoas", (string)null);
                 });
 
             modelBuilder.Entity("Sprint3.Models.Professor", b =>
@@ -128,7 +128,7 @@ namespace Sprint3.Migrations
 
                     b.HasIndex("CPF1");
 
-                    b.ToTable("Professores");
+                    b.ToTable("Professores", (string)null);
                 });
 
             modelBuilder.Entity("Sprint3.Models.Sala", b =>
@@ -153,7 +153,7 @@ namespace Sprint3.Migrations
 
                     b.HasIndex("MatriculaAluno1");
 
-                    b.ToTable("Salas");
+                    b.ToTable("Salas", (string)null);
                 });
 
             modelBuilder.Entity("Sprint3.Models.Usuario", b =>
@@ -174,7 +174,7 @@ namespace Sprint3.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuarios", (string)null);
                 });
 
             modelBuilder.Entity("Sprint3.Models.Aluno", b =>
